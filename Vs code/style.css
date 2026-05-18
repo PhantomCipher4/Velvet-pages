@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f0c1f 0%, #1a1433 100%);
+  color: #e0d4ff;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 5%;
+  background: rgba(15, 12, 31, 0.95);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo h2 {
+  color: #c4a1ff;
+  font-size: 1.8rem;
+}
+
+.search-bar input {
+  width: 420px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.2);
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #e0d4ff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: #c4a1ff;
+}
+
+.login-btn {
+  padding: 10px 24px;
+  background: #c4a1ff;
+  color: #0f0c1f;
+  border: none;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.login-btn:hover {
+  background: #e0d4ff;
+  transform: translateY(-2px);
+}
+
+.hero {
+  height: 60vh;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://picsum.photos/id/1015/2000/1200') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #c4a1ff;
+}
+
+.cta-btn {
+  margin-top: 2rem;
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  background: transparent;
+  border: 2px solid #c4a1ff;
+  color: #c4a1ff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.cta-btn:hover {
+  background: #c4a1ff;
+  color: #0f0c1f;
+  transform: scale(1.05);
+}
+
+.books-section {
+  padding: 4rem 5%;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.filters button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 10px 20px;
+  margin: 0 6px;
+  border-radius: 30px;
+  color: #e0d4ff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filters button.active, .filters button:hover {
+  background: #c4a1ff;
+  color: #0f0c1f;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.book-card {
+  background: rgba(26, 20, 51, 0.8);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  border: 1px solid rgba(196, 161, 255, 0.2);
+}
+
+.book-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(196, 161, 255, 0.15);
+}
+
+.book-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.book-info {
+  padding: 1.2rem;
+}
+
+.book-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.book-info p {
+  color: #b8a0ff;
+  font-size: 0.95rem;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #1a1433;
+  max-width: 900px;
+  width: 90%;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #c4a1ff;
+  z-index: 10;
+}
+
+.modal-body {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.modal-body img {
+  width: 320px;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.modal-info h2 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.author {
+  color: #c4a1ff;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.genre {
+  display: inline-block;
+  background: rgba(196, 161, 255, 0.2);
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.borrow-btn, .read-btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.borrow-btn {
+  background: #c4a1ff;
+  color: #0f0c1f;
+}
+
+.read-btn {
+  background: transparent;
+  border: 2px solid #c4a1ff;
+  color: #c4a1ff;
+}
+
+.borrow-btn:hover, .read-btn:hover {
+  transform: scale(1.05);
+}
